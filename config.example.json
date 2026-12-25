@@ -1,0 +1,5 @@
+{
+  "project": "<PROJECT_NAME>",
+  "adapter": "<ADAPTER_NAME>",
+  "workspace": "<WORKSPACE>"
+}

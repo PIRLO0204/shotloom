@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shotloom/plugin.schema.json",
+  "title": "Plugin manifest",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,31}$"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "description": {
+      "type": "string"
+    },
+    "connector": {
+      "$ref": "#/$defs/relPath"
+    },
+    "workflows": {
+      "$ref": "#/$defs/relPath"
+    },
+    "skills": {
+      "$ref": "#/$defs/relPath"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "category": {
+      "enum": [
+        "workflow",
+        "api"
+      ]
+    },
+    "local": {
+      "type": "boolean"
+    },
+    "defaultEnabled": {
+      "type": "boolean"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/view"
+      }
+    },
+    "settings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/setting"
+      }
+    }
+  },
+  "$defs": {
+    "relPath": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "^([A-Za-z]:|[/\\\\])|(^|[/\\\\])\\.\\.([/\\\\]|$)"
+      }
+    },
+    "view": {
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "$ref": "#/$defs/relPath"
+        },
+        "builtin": {
+          "enum": [
+            "publish",
+            "media-download"
+          ]
+        },
+        "icon": {
+          "enum": [
+            "puzzle",
+            "send",
+            "chart",
+            "film",
+            "image",
+            "folder",
+            "list",
+            "grid",
+            "code",
+            "search",
+            "text",
+            "volume",
+            "user",
+            "download"
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "page"
+          ]
+        },
+        {
+          "required": [
+            "builtin"
+          ]
+        }
+      ]
+    },
+    "setting": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,31}$"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "model",
+            "boolean"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "env": {
+          "type": "string",
+          "pattern": "^[A-Z_][A-Z0-9_]*$"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "format": {
+          "enum": [
+            "url"
+          ]
+        }
+      }
+    }
+  }
+}

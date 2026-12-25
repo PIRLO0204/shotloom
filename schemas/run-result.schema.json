@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shotloom/run-result.schema.json",
+  "title": "Connector result",
+  "type": "object",
+  "required": [
+    "files",
+    "texts"
+  ],
+  "properties": {
+    "submissionState": {
+      "enum": [
+        "not_submitted",
+        "submitted",
+        "unknown"
+      ]
+    },
+    "terminal": {
+      "type": "boolean"
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "taskId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cost": {
+      "type": [
+        "string",
+        "number",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "duration": {
+      "type": [
+        "string",
+        "number",
+        "null"
+      ]
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "texts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stopped": {
+      "enum": [
+        null,
+        "not_submitted",
+        "cancelled",
+        "cancel_unconfirmed",
+        "finished_first",
+        "detached",
+        "download_failed"
+      ]
+    }
+  }
+}
